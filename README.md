@@ -1,4 +1,4 @@
-> **Note:** Source code is kept private. This README is adapted from the project repository to share the problem, features, and tech stack. For a live demo or technical walkthrough, reach out via [LinkedIn](https://www.linkedin.com/in/muhammad-rafi-fatihul-ihsan-mrfi/) or email `rafifatihulihsanm@gmail.com`.
+> **Note:** Source code is kept private. Below is the project overview adapted from its repository (with original badges, icons, and previews). For a demo or technical walkthrough, contact me on [LinkedIn](https://www.linkedin.com/in/muhammad-rafi-fatihul-ihsan-mrfi/) or `rafifatihulihsanm@gmail.com`.
 
 # Bikinportofoliomu SaaS Platform
 
@@ -59,17 +59,33 @@ bikinportofoliomu-saas-platform/
 ├── pnpm-lock.yaml      # Single lockfile
 ├── pnpm-workspace.yaml # Settings only (allowBuilds)
 └── node_modules/       # Single, at root
-bash
-cd bikinportofoliomu-saas-platform
-git checkout development
-
-cp .env.example .env  # local config; .env is gitignored
-pnpm install          # satu node_modules di root
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev-db.ps1 init
-pnpm db:migrate       # Prisma migrate
-pnpm dev              # Fastify (3100) + Vite (5173)
-pnpm test             # Vitest
 ```
+
+`pnpm-workspace.yaml` is settings-only (no `packages` list) for pnpm 12 build approvals; there is no `package.json` in subfolders and only one root `node_modules`. See ADR-0002.
+
+---
+
+## 📖 Technical & Product Documentation
+
+All comprehensive project documentation is stored in the `docs/` folder:
+
+1. **BRD (Business Requirements Document)**: Business scope, actors, package model, and launch requirements.
+2. **Decisions & Open Questions**: Decision register (DEC-01 through DEC-52), baseline, candidates, gates.
+3. **Tech Stack**: Architecture, repository structure, rendering, payments, DevOps.
+4. **API Contract**: Auth/domain/webhook endpoints, WebSocket autosave, errors, rate limiting.
+5. **Database Schema**: Complete Prisma schema + indexes + idempotency rules.
+6. **Threat Model (STRIDE)**: Threats, mitigations, OWASP API Top 10.
+7. **Frontend Plan**: design direction, route map, page scope, contract-first mocks, build sequence.
+8. **ADR**: 16 architecture decisions (repo, SSR, auth, payments, SEO, roles, backup, R2, schema, skills, agent workflow, language, `.agents`, frontend-first).
+9. **UI Design System** & **Theme Tokens**: shadcn preset `bd1gAbAG` tokens.
+10. **Checkpoint**: verified setup, environment facts, and agent handoff.
+11. **AGENTS.md**: Coding agent working rules.
+
+---
+
+## 🛠️ Local Development
+
+Starter kit is scaffolded. From the root:
 
 The dev database script uses the installed PostgreSQL 18 binaries, data in `%LOCALAPPDATA%\bipo-pg`, port **5433**, role `bipo`, database `bipo_dev`. The existing 5432 service is untouched.
 
